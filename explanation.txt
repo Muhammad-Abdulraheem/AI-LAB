@@ -1,0 +1,14 @@
+Medical Insurance Cost Dataset
+https://www.kaggle.com/datasets/mosapabdelghany/medical-insurance-cost-dataset
+
+licence of a public domain
+
+
+medical insurance cost information for 1338 individuals
+target = charges
+Features: age, sex, bmi, children, smoker, region.
+
+
+mainpoint sex , regein and smoker is in categorical form we have to make it int like numaric data
+
+
