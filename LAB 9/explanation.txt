@@ -1,0 +1,6 @@
+Dataset Name: Iris Flower Dataset (iris.csv)
+Source URL: https://www.kaggle.com/datasets/himanshunakrani/iris-dataset
+License: This is a publicly available dataset.
+
+
+i check which type of data it is and check the things which depends on it like having and The dataset was successfully loaded into a pandas DataFrame using pd.read csv(). It contains 150 rows (records) and 5 columns (df.shape = (150, 5)). Using df.head() and df.tail(), the first five and last five records were inspected to confirm proper loading and formatting.
