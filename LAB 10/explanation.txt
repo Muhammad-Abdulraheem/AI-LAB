@@ -1,0 +1,5 @@
+In this lab I used the same iris.csv dataset from Lab 9 and kept the original file unchanged. First I checked the shape, columns, data types, and summary using info() and describe(). The dataset had 150 rows and 5 columns. Four columns are numbers and species is text.
+
+I checked for missing values and there were 0, so nothing needed to be filled. Then I checked for duplicates and found 3 duplicate rows. I removed those 3 rows using drop_duplicates(), so after cleaning I had 147 rows left.
+
+I also made a simple bar chart of the species column and saved it as eda_plot.png. In the end, I saved the cleaned data into a new file called cleaned_data.csv to use in the next lab.
