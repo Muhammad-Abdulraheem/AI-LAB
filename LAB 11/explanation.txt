@@ -1,0 +1,5 @@
+In this lab I used the cleaned_data.csv file from Lab 10. First I separated the input features X (sepal_length, sepal_width, petal_length, petal_width) and the target column y (species). Since species is a category, this is a classification problem.
+
+Then I split the data into 80% training and 20% testing using train_test_split with random_state=42. I used the LogisticRegression model and trained it only on the training data. After that, I tested it on the unseen test data and checked the results using accuracy, precision, recall, and F1-score.
+
+Finally, I saved the trained model into a file called model.pkl using joblib so I can use it directly in the Flask web app in Lab 12. One limitation is that the dataset is quite small (147 rows), so testing on a larger dataset would give a more reliable result.
