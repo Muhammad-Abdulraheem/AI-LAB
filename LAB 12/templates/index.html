@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Iris Species Predictor</title>
+</head>
+<body>
+    <h2>Iris Flower Species Prediction</h2>
+    <form method="POST">
+        <label>Sepal Length:</label><br>
+        <input type="text" name="sepal_length" required><br><br>
+
+        <label>Sepal Width:</label><br>
+        <input type="text" name="sepal_width" required><br><br>
+
+        <label>Petal Length:</label><br>
+        <input type="text" name="petal_length" required><br><br>
+
+        <label>Petal Width:</label><br>
+        <input type="text" name="petal_width" required><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h3>{{ prediction }}</h3>
+    {% endif %}
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+</body>
+</html>
