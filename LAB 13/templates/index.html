@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Predictor</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #1e293b;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 560px;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 1.65rem;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            padding: 11px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #0f172a;
+            background-color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result-box {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .survived {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .not-survived {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+
+        .error-box {
+            margin-top: 22px;
+            padding: 14px;
+            border-radius: 10px;
+            background-color: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            text-align: center;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        .note {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 500px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full {
+                grid-column: span 1;
+            }
+            .card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>Titanic Survival Predictor</h1>
+            <p>Enter passenger details to estimate survival probability</p>
+        </div>
+
+        <form method="POST">
+            <div class="grid">
+                <div class="form-group">
+                    <label for="Pclass">Passenger Class (1–3)</label>
+                    <select id="Pclass" name="Pclass" required>
+                        <option value="1">1st Class (Upper)</option>
+                        <option value="2">2nd Class (Middle)</option>
+                        <option value="3" selected>3rd Class (Lower)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Sex">Sex</label>
+                    <select id="Sex" name="Sex" required>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Age">Age</label>
+                    <input type="number" step="any" min="0" id="Age" name="Age" placeholder="e.g. 25" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Fare">Ticket Fare ($)</label>
+                    <input type="number" step="any" min="0" id="Fare" name="Fare" placeholder="e.g. 32.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="SibSp">Siblings / Spouses</label>
+                    <input type="number" min="0" id="SibSp" name="SibSp" placeholder="e.g. 0" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="Parch">Parents / Children</label>
+                    <input type="number" min="0" id="Parch" name="Parch" placeholder="e.g. 0" required>
+                </div>
+
+                <div class="form-group full">
+                    <label for="Embarked">Port of Embarkation</label>
+                    <select id="Embarked" name="Embarked" required>
+                        <option value="S">S — Southampton</option>
+                        <option value="C">C — Cherbourg</option>
+                        <option value="Q">Q — Queenstown</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Predict Survival</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result-box {% if 'Did Not' in prediction %}not-survived{% else %}survived{% endif %}">
+                {{ prediction }}
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error-box">
+                {{ error }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

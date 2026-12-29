@@ -1,0 +1,4 @@
+datset_location: https://www.kaggle.com/datasets/yasserh/titanic-dataset
+
+
+in lab 13 i used the titanic train.csv dataset to predict the Survived column using Pclass, Sex, Age, SibSp, Parch, Fare, and Embarked. I excluded PassengerId, Name, Ticket, and Cabin. I split the data into 80% training and 20% testing, then used a Pipeline and ColumnTransformer to handle missing values (median for numeric, most frequent for categorical), scaling, and one-hot encoding fitted on the training data only. I trained four models (Logistic Regression, Decision Tree, Random Forest, and SVM) on the same split, compared their test accuracy, and saved the best-performing pipeline as best_model.pkl. Finally, I built a Flask web app that validates passenger inputs and displays the survival prediction as a model estimate.
